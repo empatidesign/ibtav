@@ -13,7 +13,8 @@ müze/enstitü/bilim tarihi bölümleri, iletişim. Kurumsal kimlik: lapis (laci
   bu makinede başka bir projeyle çakışıyor).
 - `cd admin && npm run dev` (vite dev server, admin panel). Port 5174.
 - `npm run build` (prod build, dist/)
-- Bu klasör git deposu değil (düz dosya sistemi, `.git` yok). Değişiklik sonrası commit atılamaz, sadece dosya üzerinde çalışılır.
+- Git: github.com/empatidesign/ibtav (main). .env, backend/data, backend/uploads, dist repoda yok.
+- Migration: sunucu açılışında otomatik (db.js idempotent şema + `backend/migrations/*.sql` sırayla bir kez, `schema_migrations`). Yeni değişiklik = yeni `00N_ad.sql`. Elle: `npm run migrate`.
 - Gerçek doğrulama için geçici olarak `npm install -D playwright && npx playwright install chromium`
   kurulup headless test betiği yazılır, iş bitince `npm uninstall playwright` ile temizlenir (kalıcı devDependency bırakılmaz).
 - **Port notu:** `backend/.env`'deki `PORT` değeri `4003`. Standart `4000` portu bu makinede başka bir proje
