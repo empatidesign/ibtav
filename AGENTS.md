@@ -240,3 +240,9 @@ uçtan uca doğrulandı (found:true, hatasız). Önceki: 2026-12-13, frontend `L
 - Dist değişince backend yeniden başlatılmalı (index.html önbellekte).
 - Arayüz metinleri (buton/etiket/boş mesajları, ui-strings.json): Admin > Arayüz Çevirileri'nde 'Türkçe (özel)' sekmesi TR metnini de değiştirir (ui_i18n.tr, bundle her dilde ui döner). E2E doğrulandı.
 - sitemap.xml her URL'yi 4 dilde (tr + /en /de /ar, routeMap slug'larıyla) xhtml hreflang + x-default ile verir.
+
+## Sunucu (2026-12-20)
+- `ssh srv178` (178.238.238.9, Ubuntu 24.04, Node 22). Kod `/var/www/ibtav` (git clone, kullanıcı `ibtav`), systemd `ibtav` (port 4003),
+  nginx `sites-available/ibtav.fuatsezgin.com.tr` (= `deploy/nginx.conf`), admin `/ibtavyonetim`. Yedek cron 03:00 → `/var/backups/ibtav`.
+- Güncelleme: `cd /var/www/ibtav && git pull && (cd frontend && npx vite build) && (cd admin && npx vite build) && chown -R ibtav: . && systemctl restart ibtav`.
+- SSL: `/usr/local/bin/ibtav-ssl.sh` her 5 dk DNS'i kontrol eder, A kaydı gelince certbot çalıştırır, sonra kendini kaldırır.
