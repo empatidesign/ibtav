@@ -185,7 +185,7 @@ export function MailSettingsPage() {
           { key: 'pass', label: 'Şifre', type: 'password', hint: 'Kayıtlı şifreyi korumak için boş bırakın.' },
           { key: 'from', label: 'Gönderen e-posta', type: 'email', required: true },
           { key: 'fromName', label: 'Gönderen adı' },
-          { key: 'adminUrl', label: 'Yönetim paneli adresi', placeholder: 'https://admin.ibtav.org', full: true, required: true, hint: 'Şifre sıfırlama bağlantıları bu adrese yönlenir.' },
+          { key: 'adminUrl', label: 'Yönetim paneli adresi', placeholder: 'https://ibtav.org/ibtavyonetim', full: true, required: true, hint: 'Şifre sıfırlama bağlantıları bu adrese yönlenir.' },
         ] }]}
       />
       <div className="card" style={{ marginTop: 16 }}>

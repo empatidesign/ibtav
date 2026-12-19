@@ -51,7 +51,7 @@ authRouter.post('/forgot', (req, res) => {
   const token = crypto.randomBytes(32).toString('hex')
   db.prepare('DELETE FROM password_resets WHERE user_id = ? OR expires_at < ?').run(user.id, Date.now())
   db.prepare('INSERT INTO password_resets (token_hash, user_id, expires_at) VALUES (?,?,?)').run(sha(token), user.id, Date.now() + RESET_MS)
-  const base = String(mailConfig().adminUrl || process.env.ADMIN_URL || 'http://localhost:5175').replace(/\/+$/, '')
+  const base = String(mailConfig().adminUrl || process.env.ADMIN_URL || 'http://localhost:5175/ibtavyonetim').replace(/\/+$/, '')
   const link = `${base}/reset?token=${token}`
   logAudit(user.email, 'password-reset-request', 'auth', user.id)
   sendMail({
