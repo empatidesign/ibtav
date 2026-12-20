@@ -12,8 +12,11 @@ const DUMMY_HASH = bcrypt.hashSync('timing-guard', 10)
 // Hesap bazlı kilit: IP değiştiren (dağıtık) brute-force'a karşı. 5 hatalı denemede 15 dk kilit.
 const fails = new Map() // email -> { n, until }
 const LOCK_N = 5, LOCK_MS = 15 * 60 * 1000
+// Bot süzgeci: gizli honeypot alanı dolu ya da form 1,5 sn'den hızlı gönderildiyse (t = formda geçen ms) insan değil.
+const isBot = (b) => !!(b?.website) || !(Number(b?.t) >= 1500)
 authRouter.post('/login', (req, res) => {
   const { email, password } = req.body || {}
+  if (isBot(req.body)) return setTimeout(() => res.status(401).json({ error: 'E-posta veya şifre hatalı' }), 800)
   if (typeof email !== 'string' || typeof password !== 'string' || !email || !password) return res.status(400).json({ error: 'E-posta ve şifre gerekli' })
   const key = email.toLowerCase().trim().slice(0, 200)
   const f = fails.get(key)
@@ -46,6 +49,7 @@ const sha = (s) => crypto.createHash('sha256').update(s).digest('hex')
 authRouter.post('/forgot', (req, res) => {
   const email = typeof req.body?.email === 'string' ? req.body.email.toLowerCase().trim().slice(0, 200) : ''
   res.json({ ok: true, message: 'E-posta kayıtlıysa şifre sıfırlama bağlantısı gönderildi.' })
+  if (isBot(req.body)) return
   const user = email && db.prepare('SELECT * FROM users WHERE email = ? AND active = 1').get(email)
   if (!user) return
   const token = crypto.randomBytes(32).toString('hex')

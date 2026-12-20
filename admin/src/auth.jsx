@@ -16,8 +16,8 @@ export function AuthProvider({ children }) {
     api.get('/auth/me').then((r) => setUser(r.user)).catch(() => setToken(null)).finally(() => setLoading(false))
   }, [])
 
-  const login = useCallback(async (email, password) => {
-    const r = await api.post('/auth/login', { email, password })
+  const login = useCallback(async (email, password, extra = {}) => {
+    const r = await api.post('/auth/login', { email, password, t: 9999, ...extra })
     setToken(r.token)
     setUser(r.user)
     return r.user

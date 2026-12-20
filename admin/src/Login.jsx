@@ -27,15 +27,27 @@ export function useBrand() {
 function AuthShell({ title, sub, children }) {
   const site = useBrand()
   // DB'de görsel/logo yoksa ana sayfadaki hero görseli ve logo (admin/public kopyaları) kullanılır.
-  const img = site.adminLoginImage || '/login-bg.jpg'
+  const base = import.meta.env.BASE_URL
+  const img = site.adminLoginImage || `${base}login-bg.jpg`
   return (
     <div className="auth-split">
-      <aside className="auth-visual" style={{ backgroundImage: `linear-gradient(165deg, rgba(107,16,40,.55) 0%, rgba(74,10,27,.9) 100%), url("${img}")` }}>
+      <aside className="auth-visual">
+        <div className="auth-visual-img" style={{ backgroundImage: `url("${img}")` }} />
+        <div className="auth-visual-top">
+          <img src={site.logo || `${base}logo.webp`} alt="" className="auth-logo" />
+          <span className="auth-badge">Yönetim Paneli</span>
+        </div>
         <div className="auth-visual-inner">
-          <img src={site.logo || '/logo.webp'} alt="" className="auth-logo" />
+          <span className="auth-rule" />
           <h2>{site.name || 'İBTAV'}</h2>
           {site.tagline && <p>{site.tagline}</p>}
+          <ul className="auth-points">
+            <li>Haber, sayfa ve medya yönetimi</li>
+            <li>Türkçe, İngilizce, Almanca ve Arapça içerik</li>
+            <li>Rol bazlı yetki ve işlem kayıtları</li>
+          </ul>
         </div>
+        <div className="auth-visual-foot">© {new Date().getFullYear()} {site.name || 'İBTAV'} · Yetkisiz erişim kayıt altına alınır.</div>
       </aside>
       <main className="auth-panel">
         <div className="auth-form">
@@ -58,12 +70,15 @@ export function Login() {
   const [error, setError] = useState(null)
   const [info, setInfo] = useState(null)
   const [busy, setBusy] = useState(false)
+  const [hp, setHp] = useState('') // honeypot: insanlar görmez, botlar doldurur
+  const [t0] = useState(() => Date.now())
+  const guard = () => ({ website: hp, t: Date.now() - t0 })
 
   async function handleLogin(e) {
     e.preventDefault()
     setBusy(true); setError(null); setInfo(null)
     try {
-      await login(email, password)
+      await login(email, password, guard())
       navigate(location.state?.from || '/', { replace: true })
     } catch (e2) { setError(e2.message) } finally { setBusy(false) }
   }
@@ -82,7 +97,7 @@ export function Login() {
     e.preventDefault()
     setBusy(true); setError(null); setInfo(null)
     try {
-      const r = await api.post('/auth/forgot', { email })
+      const r = await api.post('/auth/forgot', { email, ...guard() })
       setInfo(r.message)
     } catch (e2) { setError(e2.message) } finally { setBusy(false) }
   }
@@ -93,6 +108,7 @@ export function Login() {
     <AuthShell title="Yönetim Paneli" sub="Devam etmek için giriş yapın.">
       <ErrorBox message={error} />
       <form onSubmit={handleLogin}>
+        <input className="hp-field" tabIndex={-1} autoComplete="off" aria-hidden="true" name="website" value={hp} onChange={(e) => setHp(e.target.value)} />
         <div className="field">
           <label htmlFor="email">E-posta</label>
           <input id="email" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} autoFocus />
@@ -113,6 +129,7 @@ export function Login() {
       <ErrorBox message={error} />
       {info && <SuccessBox message={info} />}
       <form onSubmit={handleForgot}>
+        <input className="hp-field" tabIndex={-1} autoComplete="off" aria-hidden="true" name="website" value={hp} onChange={(e) => setHp(e.target.value)} />
         <div className="field">
           <label htmlFor="femail">E-posta</label>
           <input id="femail" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoFocus />
