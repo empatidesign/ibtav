@@ -58,6 +58,8 @@ export function resolveRoute(pathname, base) {
       dateModified: (n.updated_at || n.date).replace(' ', 'T'), image: r.image ? [r.image.startsWith('http') ? r.image : base + r.image] : undefined,
       mainEntityOfPage: `${base}/haberler/${n.slug}`, author: { '@id': `${base}/#org` }, publisher: { '@id': `${base}/#org` } })
     r.ld.push(crumbsLd(base, [home, { name: 'Haberler', path: '/haberler' }, { name: n.title, path: `/haberler/${n.slug}` }]))
+  } else if (['kurullar', 'belgeler', 'etkinlikler', 'galeri'].includes(a) && (!b || ['etkinlikler', 'galeri'].includes(a))) {
+    r.title = { kurullar: 'Kurullar', belgeler: 'Belgeler', etkinlikler: 'Etkinlikler', galeri: 'Galeri' }[a]
   } else if (['iletisim', 'bagis', 'kvkk'].includes(a) && !b) {
     r.title = { iletisim: 'İletişim', bagis: 'Bağış', kvkk: 'KVKK aydınlatma metni' }[a]
     r.description = { iletisim: site.contactIntro, bagis: site.donateLead, kvkk: '' }[a] || ''
