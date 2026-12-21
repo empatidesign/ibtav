@@ -35,6 +35,7 @@ if (process.env.TRUST_PROXY === '1') app.set('trust proxy', 1)
 // Admin SPA kendi inline script'ini kullanmıyor (Vite build edilmiş modül dosyaları),
 // bu yüzden varsayılan sıkı CSP ile çalışır; gerekirse ileride genişletilir.
 app.use(helmet({
+  contentSecurityPolicy: { directives: { frameSrc: ["https://www.youtube-nocookie.com", "https://www.google.com"], imgSrc: ["'self'", "data:", "https:"] } },
   crossOriginResourcePolicy: { policy: 'cross-origin' }, // /uploads görsellerinin admin'den farklı origin'den çekilebilmesi için
 }))
 // CORS: CORS_ORIGINS tanımlıysa yalnızca o origin'lere izin ver (prod).

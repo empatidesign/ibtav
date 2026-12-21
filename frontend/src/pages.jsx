@@ -145,6 +145,7 @@ export function SectionPage() {
         </aside>}
         <div className="page-body">
           {page.html ? <Html className="prose" html={page.html} /> : page.body?.length > 0 && <div className="prose">{page.body.map((p, i) => <p key={i}>{p}</p>)}</div>}
+          {page.gallery?.length > 0 && <ImageGallery images={page.gallery} alt={page.title} />}
           {page.featured?.map((f) => (
             <article className="work-feature" key={f.title}>
               <WorkSlider images={f.images} alt={f.title} />
@@ -220,6 +221,7 @@ function KindView({ page, base }) {
       ))}
     </ul>
   )
+  if (kind === 'gallery' && Array.isArray(data)) return <ImageGallery images={data.map((x) => x.src || x)} />
   if (kind === 'gallery') return (
     <div className="gallery">
       {Array.from({ length: data }, (_, i) => <Figure key={i} label="Arşiv" ratio={i % 3 ? '4/3' : '3/4'} />)}
@@ -227,10 +229,12 @@ function KindView({ page, base }) {
   )
   if (kind === 'videos') return (
     <div className="videos">
-      {data.map((t) => (
-        <article key={t} className="video">
-          <div className="video-frame"><span className="play" aria-hidden="true" /></div>
-          <h3>{t}</h3>
+      {data.map((t, i) => (
+        <article key={i} className="video">
+          <div className="video-frame">{t.youtube
+            ? <iframe src={`https://www.youtube-nocookie.com/embed/${t.youtube}`} title={t.title || 'Video'} loading="lazy" allowFullScreen style={{ width: '100%', height: '100%', border: 0 }} />
+            : <span className="play" aria-hidden="true" />}</div>
+          <h3>{t.title ?? t}</h3>
         </article>
       ))}
     </div>

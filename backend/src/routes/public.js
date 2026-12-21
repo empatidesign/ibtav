@@ -214,7 +214,7 @@ publicRouter.get('/bundle', (req, res) => {
     if (r.kind && r.kind !== 'simple') p.kind = r.kind
     let data = JSON.parse(r.data_json || 'null')
     if (r.kind === 'people') data = (data || []).map((x) => x.role ?? x)
-    if (r.kind === 'videos') data = (data || []).map((x) => x.title ?? x)
+    if (r.kind === 'videos') data = (data || []).map((x) => (x.youtube ? x : x.title ?? x))
     if (r.kind === 'gallery') data = data?.count ?? data ?? 12
     const mine = works.filter((w) => w.group_key === r.group_key && w.page_slug === r.slug)
     if (mine.length) {
