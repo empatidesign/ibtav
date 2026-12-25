@@ -246,3 +246,8 @@ uçtan uca doğrulandı (found:true, hatasız). Önceki: 2026-12-13, frontend `L
   nginx `sites-available/ibtav.fuatsezgin.com.tr` (= `deploy/nginx.conf`), admin `/ibtavyonetim`. Yedek cron 03:00 → `/var/backups/ibtav`.
 - Güncelleme: `cd /var/www/ibtav && git pull && (cd frontend && npx vite build) && (cd admin && npx vite build) && chown -R ibtav: . && systemctl restart ibtav`.
 - SSL: `/usr/local/bin/ibtav-ssl.sh` her 5 dk DNS'i kontrol eder, A kaydı gelince certbot çalıştırır, sonra kendini kaldırır.
+
+## Eserler / Yayınlar düzeni (2026-12-25)
+- `SectionPage` `withFeatured`: `list` sayfasında tüm kayıtlar kapaklıysa ve hiçbiri "öne çıkan" değilse galerisi en zengin eser üstte
+  (solda `WorkSlider`, sağda açıklama), diğerleri altta `BookSlider`. Kapaksız listeler (çalışma alanları, kaynaklar) düz liste kalır.
+- Canlı DB'de 5 eserin `images_json` galerisi eski siteden dolduruldu (`uploads/wp/gas-cilt-01..17.webp` vb.); yerel DB'de bu veri yok.

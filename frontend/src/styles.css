@@ -751,12 +751,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .ws-dots { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; }
 .ws-dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.6); cursor: pointer; }
 .ws-dots button.on { background: var(--gold); }
-@media (max-width: 800px) { .work-feature { grid-template-columns: 1fr; padding: 20px; gap: 20px; } }
 
 /* Eserleri: tam genişlik, okları gizle, resim kırpılmadan */
 .page-grid.wide { grid-template-columns: minmax(0, 1fr); }
 .page-grid.wide .entry-list { max-width: none; }
 .work-feature { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 800px) { .work-feature { grid-template-columns: minmax(0, 1fr); padding: 20px; gap: 20px; } }
 .work-slider { aspect-ratio: 4 / 3; background: #fff; }
 .work-slider img { object-fit: contain; }
 .ws-nav { display: none; }

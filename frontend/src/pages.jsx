@@ -124,10 +124,20 @@ function ArtifactCard({ a }) {
 
 /* ---------- Kurumsal bölüm sayfaları ---------- */
 
+const workImages = (w) => (w.images?.length ? w.images : w.img ? [w.img] : [])
+const workText = (w) => (w.body?.length ? w.body : [w.text].filter(Boolean))
+
+// Kapaklı eser listesinde "öne çıkan" seçilmemişse galerisi en zengin eser üstte büyük gösterilir, düz listeye düşmez.
+const withFeatured = (page) => {
+  if (page?.kind !== 'list' || page.featured || !page.data?.length || !page.data.every((d) => d.img)) return page
+  const top = page.data.reduce((a, b) => (workImages(b).length > workImages(a).length ? b : a))
+  return { ...page, featured: [top], data: page.data.filter((d) => d !== top) }
+}
+
 export function SectionPage() {
   const { group, slug } = useParams()
   const g = nav.find((n) => n.key === group)
-  const page = pages[group]?.[slug]
+  const page = withFeatured(pages[group]?.[slug])
   useSeo(page ? { title: page.seo?.title || page.title, description: page.seo?.description || page.lead, image: page.seo?.image, keywords: page.seo?.keywords, canonical: page.seo?.canonical, noindex: page.seo?.noindex } : { noindex: true })
   if (!g || !page) return <NotFound />
 
@@ -148,11 +158,11 @@ export function SectionPage() {
           {page.gallery?.length > 0 && <ImageGallery images={page.gallery} alt={page.title} />}
           {page.featured?.map((f) => (
             <article className="work-feature" key={f.title}>
-              <WorkSlider images={f.images} alt={f.title} />
+              <WorkSlider images={workImages(f)} alt={f.title} />
               <div>
                 {f.meta && <p className="meta">{f.meta}</p>}
                 <h3>{f.title}</h3>
-                {f.body.map((p, i) => <p key={i}>{p}</p>)}
+                {workText(f).map((p, i) => <p key={i}>{p}</p>)}
                 <Link className="btn work-more" to={`/${group}/${slug}/${bookSlug(f.title)}`}>Detaylı bilgi →</Link>
               </div>
             </article>
@@ -172,17 +182,17 @@ export function BookDetail() {
   const d = all.find((x) => bookSlug(x.title) === book)
   useSeo(d ? { title: d.title, description: d.text, image: d.img } : { noindex: true })
   if (!g || !d) return <NotFound />
-  const others = (page.data || []).filter((x) => x !== d)
+  const others = all.filter((x) => x !== d)
   return (
     <>
       <PageHero crumbs={[{ label: g.label, to: `/${group}/${g.items[0].slug}` }, { label: page.title, to: `/${group}/${slug}` }, d.title]} title={d.title} lead={d.meta} img={`/img/b-${group}.jpg`} />
       <div className="wrap page-grid wide">
         <article className="work-feature">
-          <WorkSlider images={d.images || [d.img]} alt={d.title} />
+          <WorkSlider key={book} images={workImages(d)} alt={d.title} />
           <div className="work-feature-text">
             {d.meta && <p className="meta">{d.meta}</p>}
             <h2>{d.title}</h2>
-            {(d.body || [d.text]).map((t) => <p key={t}>{t}</p>)}
+            {workText(d).map((t) => <p key={t}>{t}</p>)}
           </div>
         </article>
         {others.length > 0 && <><h2 className="book-others"><span>Diğer</span> {page.title.toLocaleLowerCase('tr')}</h2><BookSlider items={others} base={`/${group}/${slug}`} /></>}
@@ -198,7 +208,7 @@ function KindView({ page, base }) {
       {data.map((t) => <li key={t.year}><span className="year">{t.year}</span><p>{t.text}</p></li>)}
     </ol>
   )
-  if (kind === 'list' && page.featured) return <><h2 className="book-others"><span>Diğer</span> {page.title.toLocaleLowerCase('tr')}</h2><BookSlider items={data} base={base} /></>
+  if (kind === 'list' && page.featured) return data?.length > 0 && <><h2 className="book-others"><span>Diğer</span> {page.title.toLocaleLowerCase('tr')}</h2><BookSlider items={data} base={base} /></>
   if (kind === 'list') return (
     <ul className="entry-list">
       {data.map((d) => (
