@@ -243,7 +243,7 @@ publicRouter.get('/bundle', (req, res) => {
   const museumCategories = cats.map((c) => c.name)
   const museumCategoryImages = Object.fromEntries(cats.filter((c) => c.img).map((c) => [c.name, c.img]))
   const heroSlides = withTranslationList(db.prepare("SELECT * FROM banners WHERE placement = 'home_hero' AND active = 1 AND (coalesce(starts_at,'') = '' OR starts_at <= date('now','localtime')) AND (coalesce(ends_at,'') = '' OR ends_at >= date('now','localtime')) ORDER BY sort_order, id").all(), lang, F.banners)
-    .map((b) => ({ img: b.img, kicker: b.kicker, title: b.title, lead: b.lead, device: b.device || 'all', actions: JSON.parse(b.actions_json || '[]') }))
+    .map((b) => ({ img: b.img, kicker: b.kicker, title: b.title, lead: b.lead, device: b.device || 'all', actions: [].concat(JSON.parse(b.actions_json || '[]') || []) }))
   const sx = settings.seo || {}
   const seo = { siteUrl: sx.siteUrl || '', titleTemplate: sx.titleTemplate || '', defaultTitle: sx.defaultTitle || '', defaultDescription: sx.defaultDescription || '',
     defaultKeywords: sx.defaultKeywords || '', ogImage: sx.ogImage || '', ogLocale: sx.ogLocale || 'tr_TR', twitterHandle: sx.twitterHandle || '',

@@ -351,7 +351,7 @@ export function NewsPopup({ items, title = 'Haberler ve duyurular', always = fal
         <ul className="popup-list">
           {items.map((n) => (
             <li key={n.slug}>
-              <p className="meta">{n.tag}, {formatDate(n.date)}</p>
+              <p className="meta">{[n.tag, formatDate(n.date)].filter(Boolean).join(", ")}</p>
               <Link to={`/haberler/${n.slug}`} onClick={close}>{n.title}</Link>
             </li>
           ))}
@@ -388,7 +388,7 @@ export function NewsSlider({ items, interval = 4000 }) {
           <li key={n.slug} className="news-card">
             <Link to={`/haberler/${n.slug}`}>
               <Figure src={n.img} ratio="4/3" />
-              <p className="meta">{n.tag}, {formatDate(n.date)}</p>
+              <p className="meta">{[n.tag, formatDate(n.date)].filter(Boolean).join(", ")}</p>
               <h3>{n.title}</h3>
               <p>{stripTags(n.summary)}</p>
             </Link>
