@@ -971,8 +971,9 @@ html, body { overflow-x: clip; }
 .book-track h3 { -webkit-line-clamp: 3; }
 .book-track a > div > p:not(.meta) { -webkit-line-clamp: 4; }
 
-/* Üst menü: sosyal medya simgeleri aramanın hemen solunda */
-.nav-tools .social-links { color: var(--lapis); margin-inline: auto -8px; }
+/* Üst menü: sıra dil · arama · sosyal medya simgeleri */
+.nav-tools .social-links { color: var(--lapis); margin-inline: -8px -6px; }
+.header.is-compact .search-toggle { margin-inline-start: auto; }
 .nav-tools .social-links a:hover, .nav-tools .social-links a:focus-visible { color: var(--gold); }
 /* Dar ekran menüsü koyu zeminli: araçlar açık renk */
 .header.is-compact .nav-tools :is(.social-links, .search-toggle, .lang-toggle) { color: var(--gold-soft); }
