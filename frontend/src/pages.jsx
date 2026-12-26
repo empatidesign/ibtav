@@ -143,7 +143,7 @@ export function SectionPage() {
 
   return (
     <>
-      <PageHero crumbs={page.featured ? [{ label: g.label, to: `/${group}/${g.items[0].slug}` }, page.title] : [g.label]} title={page.title} lead={page.lead} img={page.img || `/img/b-${group}.jpg`} />
+      <PageHero crumbs={page.featured ? [{ label: g.label, to: `/${group}/${g.items[0].slug}` }, page.title] : [g.label]} title={page.title} lead={page.lead} img={page.img || groupBanner(group)} />
       <div className={`wrap page-grid${page.featured ? ' wide' : ''}`}>
         {!page.featured && <aside className="side-nav" aria-label={`${g.label} sayfaları`}>
           <p className="side-title">{g.label}</p>
@@ -185,7 +185,7 @@ export function BookDetail() {
   const others = all.filter((x) => x !== d)
   return (
     <>
-      <PageHero crumbs={[{ label: g.label, to: `/${group}/${g.items[0].slug}` }, { label: page.title, to: `/${group}/${slug}` }, d.title]} title={d.title} lead={d.meta} img={page.img || `/img/b-${group}.jpg`} />
+      <PageHero crumbs={[{ label: g.label, to: `/${group}/${g.items[0].slug}` }, { label: page.title, to: `/${group}/${slug}` }, d.title]} title={d.title} lead={d.meta} img={page.img || groupBanner(group)} />
       <div className="wrap page-grid wide">
         <article className="work-feature">
           <WorkSlider key={book} images={workImages(d)} alt={d.title} />
@@ -532,6 +532,10 @@ export function NotFound() {
     </div>
   )
 }
+
+// Kapak seçilmemiş sayfaların yedek görseli; kendi görseli olmayan gruplar (kütüphane, araştırmalar) ortak görseli kullanır
+const groupBanner = (group) =>
+  `/img/b-${['fuat-sezgin', 'vakif', 'muze', 'enstitu'].includes(group) ? group : 'bilim-tarihi'}.jpg`
 
 export function PageHero({ crumbs, title, lead, img }) {
   // Haberler, İletişim gibi sabit sayfaların görseli admin > Genel Ayarlar > Kapak görselleri'nden gelir
