@@ -159,10 +159,10 @@ export function SectionPage() {
           {page.featured?.map((f) => (
             <article className="work-feature" key={f.title}>
               <WorkSlider images={workImages(f)} alt={f.title} />
-              <div>
+              <div className="work-feature-side">
                 {f.meta && <p className="meta">{f.meta}</p>}
                 <h3>{f.title}</h3>
-                {workText(f).map((p, i) => <p key={i}>{p}</p>)}
+                <div className="work-feature-clip">{workText(f).map((p, i) => <p key={i}>{p}</p>)}</div>
                 <Link className="btn work-more" to={`/${group}/${slug}/${bookSlug(f.title)}`}>Detaylı bilgi →</Link>
               </div>
             </article>

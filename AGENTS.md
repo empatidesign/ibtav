@@ -257,4 +257,5 @@ uçtan uca doğrulandı (found:true, hatasız). Önceki: 2026-12-13, frontend `L
 - Hero arka planı: sayfanın `cover_image` alanı, yoksa `/img/b-<grup>.jpg`. Haberler, iletişim gibi sabit sayfalar: `site.heroes` (Genel Ayarlar > Kapak görselleri).
 - `SocialLinks`: `site.social` hesapları, slaytta, sayfa başlığında ve footer'da, yeni sekmede. Adresi boş olan görünmez.
 - Eserler/Yayınlar: `featured` işaretli her eser sırayla büyük, kaydırmalı alan olur. Canlıda GAS (20, 30) ve Bilim ve Teknik (26, 36) işaretli.
+  Masaüstünde metin sütunu görselin yüksekliği kadardır (`.work-feature-side/-clip`), taşan metin solarak kesilir, tamamı detay sayfasında. 800px altında tam metin.
 - Yerel DB canlıdan eski. Eser sayfalarını denerken canlı `/api/public/bundle` verisini kullan. API ile girişte `t` (en az 1500) gönderilmeli.
