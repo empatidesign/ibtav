@@ -602,7 +602,7 @@ export function BookSlider({ items, base, interval = 3500 }) {
             <Link to={`${base}/${bookSlug(d.title)}`} tabIndex={i < items.length || i >= items.length * 2 ? -1 : undefined}>
               {d.img && <img src={d.img} alt="" loading="lazy" />}
               <div>
-                <h3>{d.title}</h3>
+                <h3 title={d.title}>{d.title}</h3>
                 {d.meta && <p className="meta">{d.meta}</p>}
                 <p>{d.text}</p>
                 <span className="more">Detaylı bilgi →</span>

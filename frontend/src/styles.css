@@ -966,3 +966,9 @@ html, body { overflow-x: clip; }
   .work-feature-clip > :first-child { margin-top: 0; }
   .work-feature-side .work-more { flex: none; margin-top: 16px; }
 }
+
+/* Kitap kartları: kapak üstten boşluklu ve eşit yükseklikte, metin kısa, tamamı detay sayfasında */
+.book-track img { box-sizing: border-box; height: 256px; aspect-ratio: auto; padding: 24px 24px 8px; }
+.book-track h3, .book-track a > div > p:not(.meta) { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; flex-shrink: 0; }
+.book-track h3 { -webkit-line-clamp: 3; }
+.book-track a > div > p:not(.meta) { -webkit-line-clamp: 4; }
