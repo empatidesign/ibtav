@@ -193,6 +193,33 @@ export function Header() {
 // "Her gün 09.00–16.30" → "her gün 09:00–16:30" (saat ayıracı iki nokta, "her gün" küçük harf)
 const fmtHours = (s) => s.replace(/\b(\d{1,2})\.(\d{2})\b/g, '$1:$2').replace(/Her Gün|Her gün|HER GÜN/g, 'her gün')
 
+// Sosyal medya simgeleri: adresler admin > Genel Ayarlar > Sosyal medya'dan gelir, adresi boş olan görünmez.
+const SOCIAL_ICONS = {
+  instagram: <path fillRule="evenodd" d="M6 2h12a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4ZM9 5a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4V9a4 4 0 0 0-4-4ZM9 6.400h6A2.600 2.600 0 0 1 17.600 9v6a2.600 2.600 0 0 1-2.600 2.600H9A2.600 2.600 0 0 1 6.400 15V9A2.600 2.600 0 0 1 9 6.400ZM12 8.300a3.700 3.700 0 1 0 0 7.400 3.700 3.700 0 0 0 0-7.400Zm0 1.400a2.300 2.300 0 1 1 0 4.600 2.300 2.300 0 0 1 0-4.600ZM15.900 7.300a.8.8 0 1 0 0 1.600.8.8 0 0 0 0-1.600Z" />,
+  youtube: <path fillRule="evenodd" d="M5 4h14a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4ZM9.800 8.300v7.400L16 12Z" />,
+  x: <path fillRule="evenodd" d="M17.800 3h3.100l-6.800 7.700L22 21h-6.200l-4.900-6.400L5.300 21H2.200l7.200-8.300L1.900 3h6.400l4.400 5.800ZM16.700 19.200h1.700L7.400 4.700H5.500Z" />,
+  facebook: <path d="M13.700 21.500v-8.600h2.900l.5-3.500h-3.400V7.200c0-1 .3-1.700 1.800-1.700h1.800V2.400a24 24 0 0 0-2.700-.2c-2.700 0-4.500 1.600-4.500 4.600v2.600h-3v3.500h3v8.600Z" />,
+  linkedin: <path d="M3 8.800h3.900V21H3ZM5 3a2.200 2.200 0 1 1 0 4.400A2.200 2.200 0 0 1 5 3Zm4.400 5.800h3.700v1.700c.5-1 1.800-2 3.700-2 3.900 0 4.700 2.500 4.700 5.900V21h-3.900v-5.900c0-1.400 0-3.200-2-3.200s-2.300 1.500-2.300 3.100v6H9.400Z" />,
+  tiktok: <path d="M16.500 2h-3.400v13.500a2.900 2.900 0 1 1-2.900-2.900c.3 0 .6 0 .9.100V9.200a6.400 6.400 0 1 0 5.400 6.300V8.600a8 8 0 0 0 4.600 1.500V6.700a4.700 4.700 0 0 1-4.600-4.700Z" />,
+  web: <g fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="9.500" /><path d="M2.500 12h19M12 2.500c5 5.500 5 13.500 0 19M12 2.500c-5 5.500-5 13.500 0 19" /></g>,
+}
+export function SocialLinks({ className = '' }) {
+  const list = (site.social || []).filter((s) => /^https?:\/\//.test(s.href || ''))
+  if (!list.length) return null
+  return (
+    <div className={`social-links ${className}`}>
+      {list.map((s) => {
+        const name = s.label === 'Web' ? 'Web sitesi' : s.label
+        return (
+          <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={name} title={name}>
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">{SOCIAL_ICONS[String(s.label).toLowerCase()] || SOCIAL_ICONS.web}</svg>
+          </a>
+        )
+      })}
+    </div>
+  )
+}
+
 export function Footer() {
   return (
     <footer className="footer">
@@ -229,7 +256,7 @@ export function Footer() {
       <div className="footer-bottom">
         <span>{site.copyright || `© ${new Date().getFullYear()} ${site.short}. Tüm hakları saklıdır.`}</span>
         <span className="footer-social">
-          {(site.social || []).filter((s) => /^https?:\/\//.test(s.href || '')).map((s) => <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>)}
+          <SocialLinks />
           <Link to="/kvkk">KVKK aydınlatma metni</Link>
         </span>
       </div>
@@ -251,6 +278,7 @@ export function HeroSlider({ slides, interval = 5000 }) {
 
   return (
     <section className="hero hero-slider" aria-roledescription="carousel" aria-label="Tanıtım slaytları">
+      <SocialLinks className="on-hero" />
       {slides.map((slide, i) => (
         <div
           key={slide.img} className={`hero-slide ${i === index ? 'is-active' : ''}`}
@@ -505,23 +533,35 @@ export function SearchPanel({ onClose }) {
   )
 }
 
-// Eser kartı görsel slider'ı: otomatik geçiş + nokta/ok kontrolleri.
-export function WorkSlider({ images, alt = '', interval = 4000 }) {
+// Görsel slider'ı (eserler, haberler, sayfa galerisi): parmakla kaydırılır, otomatik ilerler, nokta/ok ile gezilir.
+export function WorkSlider({ images, alt = '', interval = 4000, className = '' }) {
   const [i, setI] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const track = useRef(null)
   const n = images.length
+  const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const go = (k) => {
+    const el = track.current
+    if (!el) return
+    const next = (k + n) % n
+    el.scrollTo({ left: next * el.clientWidth, behavior: Math.abs(next - i) === 1 && !calm() ? 'smooth' : 'instant' })
+  }
   useEffect(() => {
-    if (n < 2) return
-    const t = setInterval(() => setI((x) => (x + 1) % n), interval)
-    return () => clearInterval(t)
-  }, [n, interval, i])
+    if (n < 2 || paused || calm()) return
+    const t = setTimeout(() => go(i + 1), interval)
+    return () => clearTimeout(t)
+  }, [n, interval, i, paused])
   return (
-    <div className="work-slider">
-      {images.map((src, k) => <img key={src + k} src={src} alt={k === i ? alt : ''} className={k === i ? 'on' : ''} loading="lazy" />)}
+    <div className={`work-slider ${className}`} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
+      onTouchStart={() => setPaused(true)} onTouchEnd={() => setPaused(false)} onTouchCancel={() => setPaused(false)}>
+      <div className="ws-track" dir="ltr" ref={track} onScroll={(e) => setI(Math.min(n - 1, Math.round(e.currentTarget.scrollLeft / (e.currentTarget.clientWidth || 1))))}>
+        {images.map((src, k) => <img key={src + k} src={src} alt={k === i ? alt : ''} loading="lazy" draggable="false" />)}
+      </div>
       {n > 1 && (
         <>
-          <button className="ws-nav prev" onClick={() => setI((i - 1 + n) % n)} aria-label="Önceki görsel">‹</button>
-          <button className="ws-nav next" onClick={() => setI((i + 1) % n)} aria-label="Sonraki görsel">›</button>
-          <div className="ws-dots">{images.map((_, k) => <button key={k} className={k === i ? 'on' : ''} onClick={() => setI(k)} aria-label={`${k + 1}. görsel`} />)}</div>
+          <button type="button" className="ws-nav prev" onClick={() => go(i - 1)} aria-label="Önceki görsel">‹</button>
+          <button type="button" className="ws-nav next" onClick={() => go(i + 1)} aria-label="Sonraki görsel">›</button>
+          <div className="ws-dots">{images.map((_, k) => <button type="button" key={k} className={k === i ? 'on' : ''} onClick={() => go(k)} aria-label={`${k + 1}. görsel`} />)}</div>
         </>
       )}
     </div>

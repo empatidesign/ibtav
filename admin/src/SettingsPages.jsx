@@ -57,8 +57,11 @@ function TabbedSettings({ settingKey, title, description, tabs, toForm, toApi })
 
 const PALETTE = { lapis: '#6B0F1A', lapis2: '#861826', lapisDeep: '#4A0A12', gold: '#C79A3E', goldSoft: '#E3C98C', cream: '#FCF2E5', ink: '#2A1530' }
 const PALETTE_LABEL = { lapis: 'Ana renk', lapis2: 'Ana renk (açık)', lapisDeep: 'Ana renk (koyu)', gold: 'Vurgu (altın)', goldSoft: 'Vurgu (açık)', cream: 'Zemin (krem)', ink: 'Metin rengi' }
-const SOCIALS = ['instagram', 'youtube', 'x', 'facebook', 'linkedin', 'tiktok']
-const SOCIAL_LABEL = { instagram: 'Instagram', youtube: 'YouTube', x: 'X', facebook: 'Facebook', linkedin: 'LinkedIn', tiktok: 'TikTok' }
+const SOCIALS = ['instagram', 'youtube', 'x', 'facebook', 'linkedin', 'tiktok', 'web']
+const SOCIAL_LABEL = { instagram: 'Instagram', youtube: 'YouTube', x: 'X', facebook: 'Facebook', linkedin: 'LinkedIn', tiktok: 'TikTok', web: 'Web' }
+const fixUrl = (u) => { const t = String(u || '').trim(); return !t || t === '#' ? '#' : /^https?:\/\//i.test(t) ? t : `https://${t}` }
+// Sayfalar modülünde kaydı olmayan sabit sayfaların kırmızı bölüm görselleri (site.heroes)
+const HEROES = { haberler: 'Haberler', etkinlikler: 'Etkinlikler', galeri: 'Galeri', belgeler: 'Belgeler', kurullar: 'Kurullar', iletisim: 'İletişim', bagis: 'Bağış', kvkk: 'KVKK' }
 
 // Sitedeki sabit metinlerin admin karşılıkları (site_settings.site içinde düz alan olarak saklanır).
 const TEXT_KEYS = [
@@ -97,6 +100,7 @@ export function SiteSettingsPage() {
           ...Object.fromEntries(Object.entries(PALETTE).map(([k, def]) => [`c_${k}`, d.colors?.[k] || def])),
           ...Object.fromEntries(TEXT_KEYS.map(([k]) => [k, d[k] || ''])),
           ...Object.fromEntries(SOCIALS.map((k) => [`soc_${k}`, soc[k] || ''])),
+          ...Object.fromEntries(Object.keys(HEROES).map((k) => [`hero_${k}`, d.heroes?.[k] || ''])),
           v_sezgin: d.videos?.sezgin || '', v_kutuphane: d.videos?.kutuphane || '', v_muze360: d.videos?.muze360 || '',
         }
       }}
@@ -107,8 +111,9 @@ export function SiteSettingsPage() {
         phone: v.phone, phone2: v.phone2, whatsapp: v.whatsapp, email: v.email, email2: v.email2,
         address: v.address, hours: v.hours, mapEmbedUrl: v.mapEmbedUrl, mapLink: v.mapLink, contactIntro: v.contactIntro,
         ...Object.fromEntries(TEXT_KEYS.map(([k]) => [k, v[k]])),
-        social: SOCIALS.map((k) => ({ label: SOCIAL_LABEL[k], href: v[`soc_${k}`] || '#' }))
+        social: SOCIALS.map((k) => ({ label: SOCIAL_LABEL[k], href: fixUrl(v[`soc_${k}`]) }))
           .filter((s) => s.href !== '#' || ['instagram', 'youtube', 'x'].includes(s.label.toLowerCase())),
+        heroes: Object.fromEntries(Object.keys(HEROES).map((k) => [k, v[`hero_${k}`] || ''])),
         videos: { sezgin: v.v_sezgin, kutuphane: v.v_kutuphane, muze360: v.v_muze360 },
         colors: Object.fromEntries(Object.keys(PALETTE).map((k) => [k, v[`c_${k}`]])),
         layout: { pageWidth: v.l_width, navPad: v.l_pad, navFont: Object.fromEntries(['tr', 'en', 'de', 'ar'].map((l) => [l, v[`l_font_${l}`]])) },
@@ -151,7 +156,8 @@ export function SiteSettingsPage() {
           { key: 'mapLink', label: 'Yol tarifi bağlantısı', full: true },
           { key: 'contactIntro', label: 'İletişim sayfası giriş metni', type: 'textarea', full: true, rows: 3 },
         ] },
-        { label: 'Sosyal medya', fields: SOCIALS.map((k) => ({ key: `soc_${k}`, label: SOCIAL_LABEL[k], placeholder: 'https://…' })) },
+        { label: 'Sosyal medya', fields: SOCIALS.map((k) => ({ key: `soc_${k}`, label: k === 'web' ? 'Web sitesi' : k === 'x' ? 'X (Twitter)' : SOCIAL_LABEL[k], placeholder: 'https://…', hint: 'Boş bırakılırsa simge sitede görünmez' })) },
+        { label: 'Kapak görselleri', fields: Object.entries(HEROES).map(([k, label]) => ({ key: `hero_${k}`, label: `${label} sayfası`, type: 'image', aspect: 16 / 5, hint: 'Başlığın yazdığı kırmızı bölümün arkasında görünür. Diğer sayfalarınki Sayfalar > Kapak görseli alanındadır.' })) },
         { label: 'Sayfa metinleri', fields: TEXT_KEYS.map(([key, label, type, hint]) => ({ key, label, type, hint, full: true, rows: type === 'textarea' ? 4 : undefined })) },
       ]}
     />

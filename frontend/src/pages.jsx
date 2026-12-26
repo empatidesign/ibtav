@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useState } from 'react'
-import { Link, NavLink, useParams } from 'react-router-dom'
+import { Link, NavLink, useLocation, useParams } from 'react-router-dom'
 import { artifacts, heroSlides, home, museumCategories, nav, news, pages, popup, site } from './content'
-import { Html, stripTags, useSeo, Astrolabe, Figure, formatDate, HeroSlider, ImageGallery, SitePopup, NewsSlider, WorkSlider, BookSlider, bookSlug } from './components'
+import { Html, SocialLinks, stripTags, useSeo, Astrolabe, Figure, formatDate, HeroSlider, ImageGallery, SitePopup, NewsSlider, WorkSlider, BookSlider, bookSlug } from './components'
 
 /* ---------- Ana sayfa ---------- */
 
@@ -143,7 +143,7 @@ export function SectionPage() {
 
   return (
     <>
-      <PageHero crumbs={page.featured ? [{ label: g.label, to: `/${group}/${g.items[0].slug}` }, page.title] : [g.label]} title={page.title} lead={page.lead} img={`/img/b-${group}.jpg`} />
+      <PageHero crumbs={page.featured ? [{ label: g.label, to: `/${group}/${g.items[0].slug}` }, page.title] : [g.label]} title={page.title} lead={page.lead} img={page.img || `/img/b-${group}.jpg`} />
       <div className={`wrap page-grid${page.featured ? ' wide' : ''}`}>
         {!page.featured && <aside className="side-nav" aria-label={`${g.label} sayfaları`}>
           <p className="side-title">{g.label}</p>
@@ -154,8 +154,8 @@ export function SectionPage() {
           </ul>
         </aside>}
         <div className="page-body">
+          {page.gallery?.length > 0 && <WorkSlider key={`${group}/${slug}`} className="page-slider" images={page.gallery} alt={page.title} />}
           {page.html ? <Html className="prose" html={page.html} /> : page.body?.length > 0 && <div className="prose">{page.body.map((p, i) => <p key={i}>{p}</p>)}</div>}
-          {page.gallery?.length > 0 && <ImageGallery images={page.gallery} alt={page.title} />}
           {page.featured?.map((f) => (
             <article className="work-feature" key={f.title}>
               <WorkSlider images={workImages(f)} alt={f.title} />
@@ -185,7 +185,7 @@ export function BookDetail() {
   const others = all.filter((x) => x !== d)
   return (
     <>
-      <PageHero crumbs={[{ label: g.label, to: `/${group}/${g.items[0].slug}` }, { label: page.title, to: `/${group}/${slug}` }, d.title]} title={d.title} lead={d.meta} img={`/img/b-${group}.jpg`} />
+      <PageHero crumbs={[{ label: g.label, to: `/${group}/${g.items[0].slug}` }, { label: page.title, to: `/${group}/${slug}` }, d.title]} title={d.title} lead={d.meta} img={page.img || `/img/b-${group}.jpg`} />
       <div className="wrap page-grid wide">
         <article className="work-feature">
           <WorkSlider key={book} images={workImages(d)} alt={d.title} />
@@ -534,8 +534,11 @@ export function NotFound() {
 }
 
 export function PageHero({ crumbs, title, lead, img }) {
+  // Haberler, İletişim gibi sabit sayfaların görseli admin > Genel Ayarlar > Kapak görselleri'nden gelir
+  const banner = site.heroes?.[useLocation().pathname.split('/')[1]] || img
   return (
-    <section className="page-hero" style={img ? { '--banner': `url(${img})` } : undefined}>
+    <section className="page-hero" style={banner ? { '--banner': `url("${banner}")` } : undefined}>
+      <SocialLinks className="on-hero" />
       <div className="wrap">
         <nav className="crumbs" aria-label="Konum">
           <Link to="/">Ana sayfa</Link>
