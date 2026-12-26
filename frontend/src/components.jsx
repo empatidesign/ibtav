@@ -179,6 +179,7 @@ export function Header() {
           </ul>
           <div className="nav-tools">
             <LangMenu />
+            <SocialLinks />
             <button type="button" className="search-toggle" aria-label="Ara" aria-expanded={searchOpen} onClick={() => setSearchOpen(!searchOpen)}>
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
             </button>
@@ -203,11 +204,11 @@ const SOCIAL_ICONS = {
   tiktok: <path d="M16.500 2h-3.400v13.500a2.900 2.900 0 1 1-2.900-2.900c.3 0 .6 0 .9.100V9.200a6.400 6.400 0 1 0 5.400 6.300V8.600a8 8 0 0 0 4.600 1.500V6.700a4.700 4.700 0 0 1-4.600-4.700Z" />,
   web: <g fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="9.500" /><path d="M2.500 12h19M12 2.500c5 5.500 5 13.500 0 19M12 2.500c-5 5.500-5 13.500 0 19" /></g>,
 }
-export function SocialLinks({ className = '' }) {
+export function SocialLinks() {
   const list = (site.social || []).filter((s) => /^https?:\/\//.test(s.href || ''))
   if (!list.length) return null
   return (
-    <div className={`social-links ${className}`}>
+    <div className="social-links">
       {list.map((s) => {
         const name = s.label === 'Web' ? 'Web sitesi' : s.label
         return (
@@ -278,7 +279,6 @@ export function HeroSlider({ slides, interval = 5000 }) {
 
   return (
     <section className="hero hero-slider" aria-roledescription="carousel" aria-label="Tanıtım slaytları">
-      <SocialLinks className="on-hero" />
       {slides.map((slide, i) => (
         <div
           key={slide.img} className={`hero-slide ${i === index ? 'is-active' : ''}`}

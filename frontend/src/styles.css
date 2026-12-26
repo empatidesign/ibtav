@@ -955,8 +955,6 @@ html, body { overflow-x: clip; }
 .social-links a { display: grid; place-items: center; width: 36px; height: 36px; color: inherit; transition: color .2s; }
 .social-links a:hover, .social-links a:focus-visible { color: var(--gold-soft); }
 .page-hero { position: relative; }
-.social-links.on-hero { position: absolute; z-index: 3; top: 10px; inset-inline-end: calc(var(--gutter) - 6px); color: #fff; }
-.social-links.on-hero svg { filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .5)); }
 .footer-social { align-items: center; }
 
 /* Öne çıkan eser: metin sütunu soldaki görselin yüksekliği kadar, sığmayan kısım detay sayfasında */
@@ -972,3 +970,14 @@ html, body { overflow-x: clip; }
 .book-track h3, .book-track a > div > p:not(.meta) { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; flex-shrink: 0; }
 .book-track h3 { -webkit-line-clamp: 3; }
 .book-track a > div > p:not(.meta) { -webkit-line-clamp: 4; }
+
+/* Üst menü: sosyal medya simgeleri aramanın hemen solunda */
+.nav-tools .social-links { color: var(--lapis); margin-inline: auto -8px; }
+.nav-tools .social-links a:hover, .nav-tools .social-links a:focus-visible { color: var(--gold); }
+/* Dar ekran menüsü koyu zeminli: araçlar açık renk */
+.header.is-compact .nav-tools :is(.social-links, .search-toggle, .lang-toggle) { color: var(--gold-soft); }
+.header.is-compact .nav-tools :is(.search-toggle, .lang-toggle) { border-color: rgba(227, 201, 140, .5); }
+.header.is-compact .nav-tools .social-links a:is(:hover, :focus-visible) { color: #fff; }
+.header.is-compact .nav .nav-link { color: #fff; }
+.header.is-compact .nav .nav-link:is(:hover, .active) { color: var(--gold-soft); }
+.header.is-compact .menu-toggle { color: var(--lapis); border-color: var(--lapis); }

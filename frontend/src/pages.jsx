@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useState } from 'react'
 import { Link, NavLink, useLocation, useParams } from 'react-router-dom'
 import { artifacts, heroSlides, home, museumCategories, nav, news, pages, popup, site } from './content'
-import { Html, SocialLinks, stripTags, useSeo, Astrolabe, Figure, formatDate, HeroSlider, ImageGallery, SitePopup, NewsSlider, WorkSlider, BookSlider, bookSlug } from './components'
+import { Html, stripTags, useSeo, Astrolabe, Figure, formatDate, HeroSlider, ImageGallery, SitePopup, NewsSlider, WorkSlider, BookSlider, bookSlug } from './components'
 
 /* ---------- Ana sayfa ---------- */
 
@@ -542,7 +542,6 @@ export function PageHero({ crumbs, title, lead, img }) {
   const banner = site.heroes?.[useLocation().pathname.split('/')[1]] || img
   return (
     <section className="page-hero" style={banner ? { '--banner': `url("${banner}")` } : undefined}>
-      <SocialLinks className="on-hero" />
       <div className="wrap">
         <nav className="crumbs" aria-label="Konum">
           <Link to="/">Ana sayfa</Link>
